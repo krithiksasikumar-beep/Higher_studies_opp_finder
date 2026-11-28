@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ opportunity.title }}{% endblock %}
+{% block content %}
+    <a href="{{ url_for('search') }}" class="btn btn-outline-secondary mb-4">Back to search</a>
+    <p class="demo-note">Classroom demo: all institutions, courses, scholarships and deadlines shown here are fictional. Links are placeholders.</p>
+    <article class="card detail-card">
+        <h1>{{ opportunity.title }}</h1>
+        <p class="text-secondary">Demo institution: {{ opportunity.institution_name }} · {{ opportunity.country }}</p>
+        <dl class="row mt-3 mb-0">
+            <dt class="col-sm-3">Subject</dt><dd class="col-sm-9">{{ opportunity.subject }}</dd>
+            <dt class="col-sm-3">Degree</dt><dd class="col-sm-9">{{ opportunity.degree }}</dd>
+            <dt class="col-sm-3">Funding</dt><dd class="col-sm-9">{{ opportunity.funding }}</dd>
+            <dt class="col-sm-3">Deadline</dt><dd class="col-sm-9">{{ opportunity.deadline or 'Not available' }}</dd>
+        </dl>
+        <h2>About this opportunity</h2>
+        <p class="text-break">{{ opportunity.description }}</p>
+        <h2>Eligibility</h2>
+        <p class="text-break">{{ opportunity.eligibility }}</p>
+        <p class="text-secondary small">This is fictional sample data, not an active programme or scholarship offer.</p>
+        {% if opportunity.official_url.startswith(('https://', 'http://')) %}
+        <div><a href="{{ opportunity.official_url }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Demo placeholder link</a></div>
+        {% endif %}
+    </article>
+{% endblock %}
