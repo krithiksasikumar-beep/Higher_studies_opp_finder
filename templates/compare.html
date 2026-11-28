@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}My Shortlist{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1>My Shortlisted Opportunities</h1>
+    <p class="text-muted">Manage your saved opportunities.</p>
+
+    {% if shortlisted %}
+    <form action="/compare" method="get">
+        <h2 class="h5 mt-4">Choose opportunities to compare</h2>
+
+        {% for item in shortlisted %}
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox"
+                   name="id" value="{{ item.id }}"
+                   id="compare-{{ item.id }}">
+            <label class="form-check-label"
+                   for="compare-{{ item.id }}">
+                {{ item.title }}
+            </label>
+        </div>
+        {% endfor %}
+
+        <button class="btn btn-primary mt-3" type="submit">
+            Compare selected
+        </button>
+    </form>
+
+    <hr>
+
+    {% for item in shortlisted %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h3 class="h5">{{ item.title }}</h3>
+            <p><strong>Institution:</strong> {{ item.institution_name }}</p>
+            <p><strong>Country:</strong> {{ item.country }}</p>
+            <p><strong>Subject:</strong> {{ item.subject }}</p>
+            <p><strong>Degree:</strong> {{ item.degree }}</p>
+            <p><strong>Funding:</strong> {{ item.funding }}</p>
+            <p><strong>Deadline:</strong> {{ item.deadline or "Not specified" }}</p>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-primary"
+                   href="/opportunity/{{ item.id }}">View details</a>
+
+                <form action="/applications/start/{{ item.id }}"
+                      method="post">
+                    <button class="btn btn-success" type="submit">
+                        Start application
+                    </button>
+                </form>
+
+                <form action="/shortlist/remove/{{ item.id }}"
+                      method="post">
+                    <button class="btn btn-outline-danger" type="submit">
+                        Remove
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    {% else %}
+    <div class="alert alert-info mt-3">
+        You haven't saved any opportunities yet.
+    </div>
+    <a href="{{ url_for('search') }}" class="btn btn-primary">
+        Find opportunities
+    </a>
+    {% endif %}
+</div>
+{% endblock %}
