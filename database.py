@@ -266,7 +266,77 @@ def update_opportunity(db_path, opportunity_id, title, subject,
     finally:
         connection.close()
 
+def create_student_tables(db_path):
+    connection = get_connection(db_path)
 
+    try:
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS students (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                full_name TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE,
+                nationality TEXT NOT NULL,
+                highest_qualification TEXT NOT NULL,
+                field_of_study TEXT NOT NULL,
+                grade_value REAL NOT NULL,
+                grade_scale REAL NOT NULL,
+                graduation_year INTEGER,
+                CHECK (grade_value >= 0),
+                CHECK (grade_scale > 0),
+                CHECK (grade_value <= grade_scale)
+            )
+        """)
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS student_preferences (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                student_id INTEGER NOT NULL,
+                preference_type TEXT NOT NULL
+                    CHECK (preference_type IN
+                    ('country', 'subject', 'degree', 'funding')),
+                preference_value TEXT NOT NULL,
+                FOREIGN KEY (student_id)
+                    REFERENCES students(id) ON DELETE CASCADE,
+                UNIQUE(student_id, preference_type, preference_value)
+            )
+        """)
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS opportunity_requirements (
+                opportunity_id INTEGER PRIMARY KEY,
+                minimum_percentage REAL,
+                required_qualification TEXT,
+                required_subject TEXT,
+                FOREIGN KEY (opportunity_id)
+                    REFERENCES opportunities(id) ON DELETE CASCADE,
+                CHECK (
+                    minimum_percentage IS NULL OR
+                    (minimum_percentage >= 0 AND
+                     minimum_percentage <= 100)
+                )
+            )
+        """)
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS opportunity_nationalities (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                opportunity_id INTEGER NOT NULL,
+                nationality TEXT NOT NULL,
+                FOREIGN KEY (opportunity_id)
+                    REFERENCES opportunities(id) ON DELETE CASCADE,
+                UNIQUE(opportunity_id, nationality)
+            )
+        """)
+
+        connection.commit()
+
+    except sq.Error:
+        connection.rollback()
+        raise
+
+    finally:
+        connection.close()
 if __name__ == "__main__":
     create_tables("opportunities.db")
+    create_student_tables("opportunities.db")
     print("Database tables ready!")
