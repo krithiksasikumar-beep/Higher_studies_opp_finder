@@ -336,7 +336,11 @@ def create_student_tables(db_path):
 
     finally:
         connection.close()
+
+
 if __name__ == "__main__":
-    create_tables("opportunities.db")
-    create_student_tables("opportunities.db")
+    from config import DB_PATH
+    create_tables(DB_PATH)
+    create_student_tables(DB_PATH)
     print("Database tables ready!")
+    print("Database:", DB_PATH)

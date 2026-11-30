@@ -1,18 +1,20 @@
-from pathlib import Path
+from config import DB_PATH
 import sqlite3
 
 from flask import Flask, abort, render_template, request
 
 from database import (
     create_tables,
+    create_student_tables,
     get_opportunity,
     search_opportunities,
 )
 
 app = Flask(__name__)
-DB_PATH = Path(__file__).parent / "demo_opportunities.db"
+
 
 create_tables(DB_PATH)
+create_student_tables(DB_PATH)
 
 
 @app.route("/")

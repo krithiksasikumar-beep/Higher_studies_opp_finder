@@ -2,13 +2,13 @@ import json
 import sqlite3
 from pathlib import Path
 
+from config import DB_PATH
 from database import (
     create_tables, get_connection,
     validate_institution, validate_opportunity,
 )
 
-FOLDER = Path(__file__).parent
-DB_PATH = FOLDER / "demo_opportunities.db"
+FOLDER = Path(__file__).resolve().parent
 DATA_PATH = FOLDER / "data" / "opportunities.json"
 FIELDS = (
     "title", "subject", "degree", "funding", "description",
