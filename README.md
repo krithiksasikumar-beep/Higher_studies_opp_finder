@@ -55,3 +55,23 @@ Hosting still requires a production server and persistent database storage.
 For SQLite hosting, set `DATABASE_PATH` to a file on that persistent storage
 and run setup where that storage is mounted. Keep the same value for the app.
 Do not use the generated database file in Git as storage for live student data.
+
+## Integrated team demo
+
+The integration branch combines opportunity search with student registration,
+profiles, eligibility checks, recommendations, shortlists, comparison, application
+tracking and document checklists. Run `python setup_database.py` before starting
+`python app.py`. Register a student, or open an existing profile, to select the
+profile used for tracking in that browser session.
+
+This is a classroom demo: profile URLs are not protected by authentication.
+Selecting a profile is not a login. Add authentication and authorization before
+using real student data or launching a public service. Set a stable `SECRET_KEY`
+environment variable when running across restarts or multiple processes.
+Structured eligibility requirements must be supplied separately; sample listings
+without these requirements correctly request manual verification.
+
+Member 3's route implementation was adapted from
+`origin/shortlisting-application-tracking:tests/member3.py` into `tracking.py`.
+Integration tests cover the combined workflow and separation between the currently
+selected profiles.

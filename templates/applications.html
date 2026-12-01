@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Application Tracking{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1>Application Tracking</h1>
+    <p class="text-muted">
+        Keep track of the progress of your scholarship applications.
+    </p>
+
+    {% if applications %}
+    {% for application in applications %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h2 class="h5">{{ application.title }}</h2>
+
+            <p><strong>Institution:</strong>
+                {{ application.institution_name }}</p>
+
+            <p><strong>Deadline:</strong>
+                {{ application.deadline or "Not specified" }}</p>
+
+            <p><strong>Current status:</strong>
+                {{ application.status }}</p>
+
+            <form action="/applications/update/{{ application.application_id }}"
+                  method="post">
+                <label class="form-label"
+                       for="status-{{ application.application_id }}">
+                    Update application status
+                </label>
+
+                <select class="form-select mb-3"
+                        name="status"
+                        id="status-{{ application.application_id }}">
+                    {% for status in [
+                        "Not Applied",
+                        "Preparing",
+                        "Applied",
+                        "Under Review",
+                        "Accepted",
+                        "Rejected"
+                    ] %}
+                    <option value="{{ status }}"
+                        {% if application.status == status %}selected{% endif %}>
+                        {{ status }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <button class="btn btn-primary" type="submit">
+                    Update status
+                </button>
+            </form>
+
+            <a class="btn btn-outline-secondary mt-2"
+               href="/applications/{{ application.application_id }}/documents">
+                View document checklist
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="alert alert-info">
+        You haven't started any applications yet.
+        Visit your shortlist to start one.
+    </div>
+    {% endif %}
+
+    <a href="/shortlist" class="btn btn-outline-primary">
+        Back to shortlist
+    </a>
+</div>
+{% endblock %}

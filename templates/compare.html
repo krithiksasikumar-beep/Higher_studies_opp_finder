@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Compare opportunities{% endblock %}
+{% block content %}
+<h1>Compare opportunities</h1>
+{% if opportunities %}
+<div class="table-responsive"><table class="table table-bordered">
+<caption>Comparison of saved opportunities (up to five)</caption>
+<thead><tr><th scope="col">Details</th>{% for item in opportunities %}<th scope="col">{{ item.title }}</th>{% endfor %}</tr></thead>
+<tbody>{% for field, label in [('institution_name', 'Institution'), ('country', 'Country'), ('subject', 'Subject'), ('degree', 'Degree'), ('funding', 'Funding'), ('deadline', 'Deadline')] %}
+<tr><th scope="row">{{ label }}</th>{% for item in opportunities %}<td>{{ item[field] or 'Not specified' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p>Select saved opportunities from your shortlist to compare.</p>{% endif %}
+<a class="btn btn-outline-primary" href="{{ url_for('member3.shortlist') }}">Back to shortlist</a>
+{% endblock %}

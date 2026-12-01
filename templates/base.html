@@ -12,9 +12,16 @@
         <nav class="page-width d-flex flex-wrap gap-3 align-items-center justify-content-between" aria-label="Main navigation">
             <a class="navbar-brand" href="{{ url_for('search') }}">Higher Studies &amp; Scholarship<br>Opportunity Finder</a>
             <a class="nav-link active" href="{{ url_for('search') }}"{% if request.endpoint == 'search' %} aria-current="page"{% endif %}>Find opportunities</a>
+            <a class="nav-link" href="{{ url_for('register') }}">Register student</a>
+            {% if session.get('student_id') %}
+            <a class="nav-link" href="{{ url_for('profile', student_id=session.student_id) }}">My profile</a>
+            <a class="nav-link" href="{{ url_for('member3.shortlist') }}">Shortlist</a>
+            <a class="nav-link" href="{{ url_for('member3.applications') }}">Applications</a>
+            {% endif %}
         </nav>
     </header>
     <main class="page-width">
+        {% with messages = get_flashed_messages() %}{% for message in messages %}<p class="alert alert-info">{{ message }}</p>{% endfor %}{% endwith %}
         {% block content %}{% endblock %}
     </main>
     <footer class="page-width site-footer d-flex flex-wrap gap-2 justify-content-between">

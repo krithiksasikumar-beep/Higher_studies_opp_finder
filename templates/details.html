@@ -21,4 +21,5 @@
         <div><a href="{{ opportunity.official_url }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Demo placeholder link</a></div>
         {% endif %}
     </article>
+<form method="post" action="{{ url_for('member3.save_opportunity', opportunity_id=opportunity.id) }}"><button class="btn btn-primary" type="submit">Save to shortlist</button></form>
 {% endblock %}

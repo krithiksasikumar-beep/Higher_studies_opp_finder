@@ -1,0 +1,76 @@
+.student-pages * {
+    box-sizing: border-box;
+}
+
+.student-pages {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.student-pages h1 {
+    color: #244c80;
+    text-align: center;
+}
+
+.student-pages h2 {
+    color: #315f91;
+}
+
+.student-pages label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.student-pages input, .student-pages select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #ccd3df;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.student-pages button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 22px;
+    background: #315f91;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.student-pages button:hover {
+    background: #244c80;
+}
+
+.student-pages a {
+    display: inline-block;
+    margin: 12px 8px 0 0;
+    color: #245c9a;
+}
+
+.student-pages .message {
+    background: #e8f3ff;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.student-pages .opportunity {
+    border: 1px solid #d8e0eb;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 18px 0;
+    overflow-wrap: anywhere;
+}
+
+.student-pages .links {
+    margin-top: 20px;
+}
