@@ -97,3 +97,47 @@ def test_missing_requirements(eligibility_db):
     )
 
     assert result["status"] == "Manual verification required"
+
+
+@pytest.mark.parametrize('grade,qualification,subject,expected', [
+    (7, "Bachelor", 'Computer Science', 'Meets the entered criteria'),
+    (6.9, "Bachelor's degree", 'Computer Science', 'Not eligible based on entered criteria'),
+    (8, "Bachelor's degree", 'Law', 'Not eligible based on entered criteria'),
+    (8, 'High school', 'Computer Science', 'Not eligible based on entered criteria'),
+])
+def test_imported_demo_criteria(tmp_path, grade, qualification, subject, expected):
+    from setup_database import setup_database
+    from database import get_connection
+
+    db = tmp_path / 'demo.db'
+    setup_database(db)
+    student_id = register_student('Demo', 'demo@example.com', 'Indian',
+                                  qualification, subject, grade, 10, db_path=db)
+    with get_connection(db) as connection:
+        opportunity_id = connection.execute(
+            "SELECT id FROM opportunities WHERE official_url = ?",
+            ('https://example.com/demo/opportunity-1',)
+        ).fetchone()['id']
+        assert connection.execute('SELECT COUNT(*) FROM opportunity_requirements').fetchone()[0] == 10
+    assert check_eligibility(student_id, opportunity_id, db)['status'] == expected
+    setup_database(db)
+    assert check_eligibility(student_id, opportunity_id, db)['status'] == expected
+
+
+def test_invalid_demo_requirements_preserve_existing_rules(tmp_path):
+    import json
+    from collect_data import collect_data, DATA_PATH
+    from database import get_connection
+
+    db = tmp_path / 'demo.db'
+    collect_data(db_path=db)
+    records = json.loads(DATA_PATH.read_text())
+    records[-1]['requirements']['minimum_percentage'] = 101
+    invalid = tmp_path / 'invalid.json'
+    invalid.write_text(json.dumps(records))
+    with pytest.raises(ValueError, match='Minimum percentage'):
+        collect_data(invalid, db)
+    with get_connection(db) as connection:
+        assert connection.execute(
+            'SELECT COUNT(*) FROM opportunity_requirements WHERE minimum_percentage = 70'
+        ).fetchone()[0] == 10

@@ -4,6 +4,19 @@ import sqlite3
 from config import DB_PATH
 
 
+def normalize_qualification(value):
+    """Treat common names for the same qualification consistently."""
+    normalized = value.strip().casefold().replace("’", "'")
+    aliases = {
+        "bachelor": "bachelor", "bachelors": "bachelor",
+        "bachelor's": "bachelor", "bachelor degree": "bachelor",
+        "bachelor's degree": "bachelor",
+        "master": "master", "masters": "master", "master's": "master",
+        "master degree": "master", "master's degree": "master",
+    }
+    return aliases.get(normalized, normalized)
+
+
 def check_eligibility(student_id, opportunity_id,
                       db_path=DB_PATH):
 
@@ -60,8 +73,8 @@ def check_eligibility(student_id, opportunity_id,
 
         if (
             required_qualification and
-            required_qualification.casefold()
-            != student["highest_qualification"].casefold()
+            normalize_qualification(required_qualification)
+            != normalize_qualification(student["highest_qualification"])
         ):
             reasons.append(
                 "Your qualification does not match "

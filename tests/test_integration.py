@@ -28,7 +28,7 @@ def test_complete_student_tracking_flow(client):
     for path in ['/', '/search', '/profile/1', '/eligibility/1', '/recommendations/1', '/opportunity/1']:
         assert browser.get(path).status_code == 200
     result = browser.post('/eligibility/1', data={'opportunity_id': 1})
-    assert b'Manual verification required' in result.data
+    assert b'Meets the entered criteria' in result.data
     result = browser.post('/shortlist/save/1', follow_redirects=True)
     assert b'DEMO: Master in Computer Science' in result.data
     assert b'Compare selected' in result.data

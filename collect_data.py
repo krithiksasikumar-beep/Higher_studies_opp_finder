@@ -1,10 +1,11 @@
+import math
 import json
 import sqlite3
 from pathlib import Path
 
 from config import DB_PATH
 from database import (
-    create_tables, get_connection,
+    create_tables, create_student_tables, get_connection,
     validate_institution, validate_opportunity,
 )
 
@@ -34,6 +35,17 @@ def load_data(data_path):
             raise ValueError("This demo importer requires data_type: fictional_demo.")
         if not record["title"].startswith("DEMO: "):
             raise ValueError("Fictional opportunity titles must start with DEMO: .")
+        requirements = record.get("requirements")
+        if requirements is not None:
+            if not isinstance(requirements, dict):
+                raise ValueError("Eligibility requirements must be an object.")
+            minimum = requirements.get("minimum_percentage")
+            if (isinstance(minimum, bool) or not isinstance(minimum, (int, float))
+                    or not math.isfinite(minimum) or not 0 <= minimum <= 100):
+                raise ValueError("Minimum percentage must be between 0 and 100.")
+            for field in ("required_qualification", "required_subject"):
+                if not isinstance(requirements.get(field), str) or not requirements[field].strip():
+                    raise ValueError("Eligibility qualification and subject are required.")
         key = record["official_url"].rstrip("/")
         if key in seen:
             raise ValueError("Duplicate opportunity URL in JSON dataset.")
@@ -44,6 +56,7 @@ def load_data(data_path):
 def collect_data(data_path=DATA_PATH, db_path=DB_PATH):
     records = load_data(data_path)
     create_tables(db_path)
+    create_student_tables(db_path)
     connection = get_connection(db_path)
     added = 0
     updated = 0
@@ -70,12 +83,25 @@ def collect_data(data_path=DATA_PATH, db_path=DB_PATH):
                 """, values + (existing["id"],))
                 updated += 1
             else:
-                connection.execute("""
+                cursor = connection.execute("""
                     INSERT INTO opportunities (institution_id, title, subject,
                     degree, funding, description, eligibility, deadline, official_url)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, values)
                 added += 1
+            requirements = record.get("requirements")
+            if requirements is not None:
+                opportunity_id = existing["id"] if existing else cursor.lastrowid
+                connection.execute("""
+                    INSERT INTO opportunity_requirements
+                    (opportunity_id, minimum_percentage, required_qualification, required_subject)
+                    VALUES (?, ?, ?, ?)
+                    ON CONFLICT(opportunity_id) DO UPDATE SET
+                        minimum_percentage=excluded.minimum_percentage,
+                        required_qualification=excluded.required_qualification,
+                        required_subject=excluded.required_subject
+                """, (opportunity_id, requirements["minimum_percentage"],
+                      requirements["required_qualification"], requirements["required_subject"]))
         connection.commit()
     except sqlite3.Error:
         connection.rollback()

@@ -68,8 +68,13 @@ This is a classroom demo: profile URLs are not protected by authentication.
 Selecting a profile is not a login. Add authentication and authorization before
 using real student data or launching a public service. Set a stable `SECRET_KEY`
 environment variable when running across restarts or multiple processes.
-Structured eligibility requirements must be supplied separately; sample listings
-without these requirements correctly request manual verification.
+The fictional demo listings include structured eligibility requirements: at least
+70%, a Bachelor’s degree for Master programmes or a Master’s degree for PhD
+programmes, and a matching subject. All nationalities are accepted in these
+demo rules. Grades are converted using grade / scale × 100 for demonstration.
+Run `python setup_database.py` after pulling to import these rules into an
+existing database without removing student profiles or tracking records.
+Listings without structured requirements still request manual verification.
 
 Member 3's route implementation was adapted from
 `origin/shortlisting-application-tracking:tests/member3.py` into `tracking.py`.

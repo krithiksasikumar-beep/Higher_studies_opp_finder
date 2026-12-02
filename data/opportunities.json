@@ -9,9 +9,14 @@
     "degree": "Master",
     "funding": "Full scholarship",
     "description": "FICTIONAL CLASSROOM DEMO. A sample Computer Science opportunity. Fictional award covers tuition and a living allowance. This is not an actual course or scholarship.",
-    "eligibility": "Fictional rule: a relevant bachelor's degree with at least 70%. PhD applicants also need a relevant master's degree. These are demo rules only.",
+    "eligibility": "Fictional demo rule: Bachelor's degree in Computer Science with at least 70% (grade divided by grading scale). Open to all nationalities. These are classroom demo rules only.",
     "deadline": "2027-02-15",
-    "official_url": "https://example.com/demo/opportunity-1"
+    "official_url": "https://example.com/demo/opportunity-1",
+    "requirements": {
+      "minimum_percentage": 70,
+      "required_qualification": "Bachelor's degree",
+      "required_subject": "Computer Science"
+    }
   },
   {
     "data_type": "fictional_demo",
@@ -23,9 +28,14 @@
     "degree": "Master",
     "funding": "Partial scholarship",
     "description": "FICTIONAL CLASSROOM DEMO. A sample Data Science opportunity. Fictional award covers 50% of tuition; living costs are excluded. This is not an actual course or scholarship.",
-    "eligibility": "Fictional rule: a relevant bachelor's degree with at least 70%. PhD applicants also need a relevant master's degree. These are demo rules only.",
+    "eligibility": "Fictional demo rule: Bachelor's degree in Data Science with at least 70% (grade divided by grading scale). Open to all nationalities. These are classroom demo rules only.",
     "deadline": "2027-03-15",
-    "official_url": "https://example.com/demo/opportunity-2"
+    "official_url": "https://example.com/demo/opportunity-2",
+    "requirements": {
+      "minimum_percentage": 70,
+      "required_qualification": "Bachelor's degree",
+      "required_subject": "Data Science"
+    }
   },
   {
     "data_type": "fictional_demo",
@@ -37,9 +47,14 @@
     "degree": "PhD",
     "funding": "Full scholarship",
     "description": "FICTIONAL CLASSROOM DEMO. A sample Engineering opportunity. Fictional award covers tuition and a living allowance. This is not an actual course or scholarship.",
-    "eligibility": "Fictional rule: a relevant bachelor's degree with at least 70%. PhD applicants also need a relevant master's degree. These are demo rules only.",
+    "eligibility": "Fictional demo rule: Master's degree in Engineering with at least 70% (grade divided by grading scale). Open to all nationalities. These are classroom demo rules only.",
     "deadline": "2027-04-15",
-    "official_url": "https://example.com/demo/opportunity-3"
+    "official_url": "https://example.com/demo/opportunity-3",
+    "requirements": {
+      "minimum_percentage": 70,
+      "required_qualification": "Master's degree",
+      "required_subject": "Engineering"
+    }
   },
   {
     "data_type": "fictional_demo",
@@ -51,9 +66,14 @@
     "degree": "Master",
     "funding": "Partial scholarship",
     "description": "FICTIONAL CLASSROOM DEMO. A sample Biotechnology opportunity. Fictional award covers 50% of tuition; living costs are excluded. This is not an actual course or scholarship.",
-    "eligibility": "Fictional rule: a relevant bachelor's degree with at least 70%. PhD applicants also need a relevant master's degree. These are demo rules only.",
+    "eligibility": "Fictional demo rule: Bachelor's degree in Biotechnology with at least 70% (grade divided by grading scale). Open to all nationalities. These are classroom demo rules only.",
     "deadline": "2027-05-15",
-    "official_url": "https://example.com/demo/opportunity-4"
+    "official_url": "https://example.com/demo/opportunity-4",
+    "requirements": {
+      "minimum_percentage": 70,
+      "required_qualification": "Bachelor's degree",
+      "required_subject": "Biotechnology"
+    }
   },
   {
     "data_type": "fictional_demo",
@@ -65,9 +85,14 @@
     "degree": "Master",
     "funding": "Self-funded",
     "description": "FICTIONAL CLASSROOM DEMO. A sample Environmental Science opportunity. No scholarship in this fictional example; students pay tuition and living costs. This is not an actual course or scholarship.",
-    "eligibility": "Fictional rule: a relevant bachelor's degree with at least 70%. PhD applicants also need a relevant master's degree. These are demo rules only.",
+    "eligibility": "Fictional demo rule: Bachelor's degree in Environmental Science with at least 70% (grade divided by grading scale). Open to all nationalities. These are classroom demo rules only.",
     "deadline": "2027-06-15",
-    "official_url": "https://example.com/demo/opportunity-5"
+    "official_url": "https://example.com/demo/opportunity-5",
+    "requirements": {
+      "minimum_percentage": 70,
+      "required_qualification": "Bachelor's degree",
+      "required_subject": "Environmental Science"
+    }
   },
   {
     "data_type": "fictional_demo",
@@ -79,9 +104,14 @@
     "degree": "PhD",
     "funding": "Full scholarship",
     "description": "FICTIONAL CLASSROOM DEMO. A sample Physics opportunity. Fictional award covers tuition and a living allowance. This is not an actual course or scholarship.",
-    "eligibility": "Fictional rule: a relevant bachelor's degree with at least 70%. PhD applicants also need a relevant master's degree. These are demo rules only.",
+    "eligibility": "Fictional demo rule: Master's degree in Physics with at least 70% (grade divided by grading scale). Open to all nationalities. These are classroom demo rules only.",
     "deadline": "2027-01-15",
-    "official_url": "https://example.com/demo/opportunity-6"
+    "official_url": "https://example.com/demo/opportunity-6",
+    "requirements": {
+      "minimum_percentage": 70,
+      "required_qualification": "Master's degree",
+      "required_subject": "Physics"
+    }
   },
   {
     "data_type": "fictional_demo",
@@ -93,9 +123,14 @@
     "degree": "Master",
     "funding": "Partial scholarship",
     "description": "FICTIONAL CLASSROOM DEMO. A sample Business opportunity. Fictional award covers 50% of tuition; living costs are excluded. This is not an actual course or scholarship.",
-    "eligibility": "Fictional rule: a relevant bachelor's degree with at least 70%. PhD applicants also need a relevant master's degree. These are demo rules only.",
+    "eligibility": "Fictional demo rule: Bachelor's degree in Business with at least 70% (grade divided by grading scale). Open to all nationalities. These are classroom demo rules only.",
     "deadline": "2027-02-15",
-    "official_url": "https://example.com/demo/opportunity-7"
+    "official_url": "https://example.com/demo/opportunity-7",
+    "requirements": {
+      "minimum_percentage": 70,
+      "required_qualification": "Bachelor's degree",
+      "required_subject": "Business"
+    }
   },
   {
     "data_type": "fictional_demo",
@@ -107,9 +142,14 @@
     "degree": "Master",
     "funding": "Self-funded",
     "description": "FICTIONAL CLASSROOM DEMO. A sample Computer Science opportunity. No scholarship in this fictional example; students pay tuition and living costs. This is not an actual course or scholarship.",
-    "eligibility": "Fictional rule: a relevant bachelor's degree with at least 70%. PhD applicants also need a relevant master's degree. These are demo rules only.",
+    "eligibility": "Fictional demo rule: Bachelor's degree in Computer Science with at least 70% (grade divided by grading scale). Open to all nationalities. These are classroom demo rules only.",
     "deadline": "2027-03-15",
-    "official_url": "https://example.com/demo/opportunity-8"
+    "official_url": "https://example.com/demo/opportunity-8",
+    "requirements": {
+      "minimum_percentage": 70,
+      "required_qualification": "Bachelor's degree",
+      "required_subject": "Computer Science"
+    }
   },
   {
     "data_type": "fictional_demo",
@@ -121,9 +161,14 @@
     "degree": "Master",
     "funding": "Partial scholarship",
     "description": "FICTIONAL CLASSROOM DEMO. A sample Law opportunity. Fictional award covers 50% of tuition; living costs are excluded. This is not an actual course or scholarship.",
-    "eligibility": "Fictional rule: a relevant bachelor's degree with at least 70%. PhD applicants also need a relevant master's degree. These are demo rules only.",
+    "eligibility": "Fictional demo rule: Bachelor's degree in Law with at least 70% (grade divided by grading scale). Open to all nationalities. These are classroom demo rules only.",
     "deadline": "2027-04-15",
-    "official_url": "https://example.com/demo/opportunity-9"
+    "official_url": "https://example.com/demo/opportunity-9",
+    "requirements": {
+      "minimum_percentage": 70,
+      "required_qualification": "Bachelor's degree",
+      "required_subject": "Law"
+    }
   },
   {
     "data_type": "fictional_demo",
@@ -135,8 +180,13 @@
     "degree": "Master",
     "funding": "Full scholarship",
     "description": "FICTIONAL CLASSROOM DEMO. A sample Engineering opportunity. Fictional award covers tuition and a living allowance. This is not an actual course or scholarship.",
-    "eligibility": "Fictional rule: a relevant bachelor's degree with at least 70%. PhD applicants also need a relevant master's degree. These are demo rules only.",
+    "eligibility": "Fictional demo rule: Bachelor's degree in Engineering with at least 70% (grade divided by grading scale). Open to all nationalities. These are classroom demo rules only.",
     "deadline": "2027-05-15",
-    "official_url": "https://example.com/demo/opportunity-10"
+    "official_url": "https://example.com/demo/opportunity-10",
+    "requirements": {
+      "minimum_percentage": 70,
+      "required_qualification": "Bachelor's degree",
+      "required_subject": "Engineering"
+    }
   }
 ]
