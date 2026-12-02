@@ -1,0 +1,59 @@
+
+/* Welcome page styling */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+}
+
+.navbar {
+    background-color: #10243a;
+}
+
+.brand {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    color: #e0c58b;
+    font-size: 14px;
+}
+
+.hero {
+    min-height: 90vh;
+    background:
+        linear-gradient(rgba(10, 25, 45, 0.65), rgba(10, 25, 45, 0.65)),
+        url("https://media.istockphoto.com/id/2210570913/photo/gothic-university-building-lush-campus-pathway-autumn-leaves.jpg?s=612x612&w=0&k=20&c=JU3_SAqZenL5ulklFZo9kEDDYs0YVYHDoRAFzeDci9g=") 
+        center/cover no-repeat;
+}
+
+.hero-content {
+    padding: 40px 20px;
+}
+
+.hero h2 {
+    color: #ffffff;
+}
+
+.hero h3 {
+    color: #e0c58b;
+}
+
+.hero p {
+    color: #f1f1f1;
+}
+
+.explore-button {
+    border: none;
+    padding: 12px 35px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.explore-button:hover {
+    background-color: #a77e38;
+}
