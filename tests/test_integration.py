@@ -25,7 +25,7 @@ def register(client, email='alex@example.com'):
 def test_complete_student_tracking_flow(client):
     browser, db = client
     assert register(browser).status_code == 200
-    for path in ['/', '/profile/1', '/eligibility/1', '/recommendations/1', '/opportunity/1']:
+    for path in ['/', '/search', '/profile/1', '/eligibility/1', '/recommendations/1', '/opportunity/1']:
         assert browser.get(path).status_code == 200
     result = browser.post('/eligibility/1', data={'opportunity_id': 1})
     assert b'Manual verification required' in result.data
@@ -68,3 +68,15 @@ def test_tracking_separates_selected_profiles(client):
     browser.post('/applications/update/1', data={'status': 'Accepted'})
     with get_connection(db) as connection:
         assert connection.execute('SELECT status FROM applications WHERE id=1').fetchone()[0] == 'Not Applied'
+
+
+def test_welcome_links_to_working_search(client):
+    browser, _ = client
+    response = browser.get('/')
+    assert response.status_code == 200
+    assert b'Your pathway to higher education.' in response.data
+    assert b'href="/search"' in response.data
+    assert browser.get('/static/welcome.css').status_code == 200
+    results = browser.get('/search?keyword=Computer')
+    assert results.status_code == 200
+    assert b'DEMO: Master in Computer Science' in results.data

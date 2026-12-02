@@ -34,6 +34,11 @@ app.register_blueprint(member3)
 
 
 @app.route("/")
+def welcome():
+    return render_template("welcome.html")
+
+
+@app.route("/search")
 def search():
     filters = {
         "keyword": request.args.get("keyword", "").strip(),

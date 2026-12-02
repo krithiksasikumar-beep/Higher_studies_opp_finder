@@ -42,15 +42,15 @@ def test_pages_and_filters(tmp_path, monkeypatch):
     monkeypatch.setattr(web, 'DB_PATH', db)
     client = web.app.test_client()
     assert client.get('/').status_code == 200
-    response = client.get('/?country=India&funding=Full+scholarship')
+    response = client.get('/search?country=India&funding=Full+scholarship')
     assert b'Riverbank Demo University' in response.data
     assert b'Westbridge Demo University' not in response.data
     assert b'fictional' in response.data
-    assert b'No matches' in client.get('/?keyword=nonexistentxyz').data
+    assert b'No matches' in client.get('/search?keyword=nonexistentxyz').data
     assert client.get('/opportunity/1').status_code == 200
     assert b'covers tuition' in client.get('/opportunity/1').data
     assert client.get('/opportunity/999999').status_code == 404
-    assert client.get('/?keyword=' + 'a'*151).status_code == 400
+    assert client.get('/search?keyword=' + 'a'*151).status_code == 400
 
 
 @pytest.mark.parametrize('field', ['keyword', 'country', 'subject', 'degree', 'funding'])
@@ -59,8 +59,8 @@ def test_search_length_boundary(tmp_path, monkeypatch, field):
     collect_data(DATA_PATH, db)
     monkeypatch.setattr(web, 'DB_PATH', db)
     client = web.app.test_client()
-    assert client.get('/', query_string={field: 'a' * 150}).status_code == 200
-    assert client.get('/', query_string={field: 'a' * 151}).status_code == 400
+    assert client.get('/search', query_string={field: 'a' * 150}).status_code == 200
+    assert client.get('/search', query_string={field: 'a' * 151}).status_code == 400
 
 
 @pytest.mark.parametrize('contents', ['{broken', '{}', '[]', '[null]'])
