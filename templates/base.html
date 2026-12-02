@@ -10,13 +10,13 @@
 <body>
     <header class="site-header">
         <nav class="page-width d-flex flex-wrap gap-3 align-items-center justify-content-between" aria-label="Main navigation">
-            <a class="navbar-brand" href="{{ url_for('search') }}">Higher Studies &amp; Scholarship<br>Opportunity Finder</a>
-            <a class="nav-link active" href="{{ url_for('search') }}"{% if request.endpoint == 'search' %} aria-current="page"{% endif %}>Find opportunities</a>
-            <a class="nav-link" href="{{ url_for('register') }}">Register student</a>
+            <a class="navbar-brand" href="{{ url_for('welcome') }}">Hi-Ed</a>
+            <a class="nav-link{% if request.endpoint in ['search', 'details'] %} active{% endif %}" href="{{ url_for('search') }}"{% if request.endpoint in ['search', 'details'] %} aria-current="page"{% endif %}>Find opportunities</a>
+            <a class="nav-link{% if request.endpoint == 'register' %} active{% endif %}" href="{{ url_for('register') }}"{% if request.endpoint == 'register' %} aria-current="page"{% endif %}>Register student</a>
             {% if session.get('student_id') %}
-            <a class="nav-link" href="{{ url_for('profile', student_id=session.student_id) }}">My profile</a>
-            <a class="nav-link" href="{{ url_for('member3.shortlist') }}">Shortlist</a>
-            <a class="nav-link" href="{{ url_for('member3.applications') }}">Applications</a>
+            <a class="nav-link{% if request.endpoint in ['profile', 'eligibility', 'recommendations'] %} active{% endif %}" href="{{ url_for('profile', student_id=session.student_id) }}"{% if request.endpoint in ['profile', 'eligibility', 'recommendations'] %} aria-current="page"{% endif %}>My profile</a>
+            <a class="nav-link{% if request.endpoint in ['member3.shortlist', 'member3.compare'] %} active{% endif %}" href="{{ url_for('member3.shortlist') }}"{% if request.endpoint in ['member3.shortlist', 'member3.compare'] %} aria-current="page"{% endif %}>Shortlist</a>
+            <a class="nav-link{% if request.endpoint in ['member3.applications', 'member3.documents'] %} active{% endif %}" href="{{ url_for('member3.applications') }}"{% if request.endpoint in ['member3.applications', 'member3.documents'] %} aria-current="page"{% endif %}>Applications</a>
             {% endif %}
         </nav>
     </header>

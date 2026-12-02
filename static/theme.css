@@ -46,3 +46,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--action-blue); o
     h1 { font-size: 28px; }
     .opportunity-card h2 { font-size: 21px; }
 }
+
+/* A quiet campus backdrop shared by search, profiles and tracking pages. */
+body {
+    min-height: 100vh;
+    background-image: linear-gradient(rgba(244, 247, 252, .90), rgba(244, 247, 252, .94)), url("images/campus.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+.site-header {
+    box-shadow: 0 4px 22px rgba(20, 37, 64, .10);
+}
+.card {
+    box-shadow: 0 5px 22px rgba(20, 37, 64, .045);
+}
+@media (max-width: 600px) {
+    body { background-attachment: scroll; }
+}
