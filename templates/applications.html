@@ -13,10 +13,10 @@
     {% for application in applications %}
     <div class="card mb-3">
         <div class="card-body">
-            <h2 class="h5">{{ application.title }}</h2>
+            <h2 class="h5">{{ application.title | listing_text }}</h2>
 
             <p><strong>Institution:</strong>
-                {{ application.institution_name }}</p>
+                {{ application.institution_name | listing_text }}</p>
 
             <p><strong>Deadline:</strong>
                 {{ application.deadline or "Not specified" }}</p>

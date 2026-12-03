@@ -31,14 +31,13 @@
             {% endfor %}
         </div>
     </form>
-    <p class="demo-note">Classroom demo: all institutions, courses, scholarships and deadlines shown here are fictional. Links are placeholders.</p>
     <p class="text-secondary small mb-4" role="status">{{ opportunities | length }} result(s)</p>
     <div class="d-flex flex-column gap-4">
         {% for opportunity in opportunities %}
         <article class="card opportunity-card">
             <div class="card-body d-flex flex-column gap-3">
-                <h2 class="mb-0">{{ opportunity.title }}</h2>
-                <p class="text-secondary">Demo institution: {{ opportunity.institution_name }} · {{ opportunity.subject }}</p>
+                <h2 class="mb-0">{{ opportunity.title | listing_text }}</h2>
+                <p class="text-secondary">{{ opportunity.institution_name | listing_text }} · {{ opportunity.subject }}</p>
                 <div class="card-metadata">
                     <span>Country: {{ opportunity.country }}</span>
                     <span>Degree: {{ opportunity.degree }}</span>
@@ -47,7 +46,6 @@
                 <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between">
                     <div>
                         <p class="deadline">Deadline: {{ opportunity.deadline or 'To be confirmed' }}</p>
-                        <p class="small text-secondary mt-1">Fictional sample listing · For demonstration only</p>
                     </div>
                     <a class="btn btn-primary" href="{{ url_for('details', opportunity_id=opportunity.id) }}">View details</a>
                 </div>

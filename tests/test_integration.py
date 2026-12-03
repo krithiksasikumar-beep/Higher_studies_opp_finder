@@ -30,10 +30,10 @@ def test_complete_student_tracking_flow(client):
     result = browser.post('/eligibility/1', data={'opportunity_id': 1})
     assert b'Meets the entered criteria' in result.data
     result = browser.post('/shortlist/save/1', follow_redirects=True)
-    assert b'DEMO: Master in Computer Science' in result.data
+    assert b'Master in Computer Science' in result.data
     assert b'Compare selected' in result.data
     result = browser.get('/compare?id=1')
-    assert b'Riverbank Demo University' in result.data
+    assert b'Riverbank University' in result.data
     result = browser.post('/applications/start/1', follow_redirects=True)
     assert b'/applications/update/1' in result.data
     assert b'/applications/1/documents' in result.data
@@ -61,7 +61,7 @@ def test_tracking_separates_selected_profiles(client):
     browser.post('/shortlist/save/1')
     browser.post('/applications/start/1')
     register(browser, 'second@example.com')
-    assert b'DEMO: Master in Computer Science' not in browser.get('/shortlist').data
+    assert b'Master in Computer Science' not in browser.get('/shortlist').data
     assert b'Riverbank' not in browser.get('/compare?id=1').data
     assert browser.get('/applications/1/documents').status_code == 404
     assert browser.post('/documents/toggle/1').status_code == 404
@@ -79,4 +79,4 @@ def test_welcome_links_to_working_search(client):
     assert browser.get('/static/welcome.css').status_code == 200
     results = browser.get('/search?keyword=Computer')
     assert results.status_code == 200
-    assert b'DEMO: Master in Computer Science' in results.data
+    assert b'Master in Computer Science' in results.data

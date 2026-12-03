@@ -10,9 +10,9 @@
     {% if recommendations %}
         {% for item in recommendations %}
             <div class="opportunity">
-                <h2>{{ item.title }}</h2>
+                <h2>{{ item.title | listing_text }}</h2>
                 <p><strong>Institution:</strong>
-                    {{ item.institution_name }}</p>
+                    {{ item.institution_name | listing_text }}</p>
                 <p><strong>Country:</strong> {{ item.country }}</p>
                 <p><strong>Subject:</strong> {{ item.subject }}</p>
                 <p><strong>Degree:</strong> {{ item.degree }}</p>
@@ -21,7 +21,7 @@
                     {{ item.deadline or "Not specified" }}</p>
                 <p><strong>Preference matches:</strong>
                     {{ item.match_score }} / 4</p>
-                <p>{{ item.description }}</p>
+                <p>{{ item.description | listing_text }}</p>
                 <a href="{{ url_for('details', opportunity_id=item.id) }}">View details</a>
                 <a href="{{ item.official_url }}"
                    target="_blank" rel="noopener noreferrer">

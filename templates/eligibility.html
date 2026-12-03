@@ -14,7 +14,7 @@
         <select name="opportunity_id" required>
             {% for opportunity in opportunities %}
                 <option value="{{ opportunity.id }}">
-                    {{ opportunity.title }}
+                    {{ opportunity.title | listing_text }}
                 </option>
             {% endfor %}
         </select>

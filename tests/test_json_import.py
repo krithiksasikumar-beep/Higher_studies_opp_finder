@@ -43,9 +43,9 @@ def test_pages_and_filters(tmp_path, monkeypatch):
     client = web.app.test_client()
     assert client.get('/').status_code == 200
     response = client.get('/search?country=India&funding=Full+scholarship')
-    assert b'Riverbank Demo University' in response.data
-    assert b'Westbridge Demo University' not in response.data
-    assert b'fictional' in response.data
+    assert b'Riverbank University' in response.data
+    assert b'Westbridge University' not in response.data
+    assert b'Sample data' in response.data
     assert b'No matches' in client.get('/search?keyword=nonexistentxyz').data
     assert client.get('/opportunity/1').status_code == 200
     assert b'covers tuition' in client.get('/opportunity/1').data

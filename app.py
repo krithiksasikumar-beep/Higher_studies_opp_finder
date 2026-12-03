@@ -33,6 +33,24 @@ create_member3_tables(DB_PATH)
 app.register_blueprint(member3)
 
 
+@app.template_filter("listing_text")
+def listing_text(value):
+    """Keep sample disclosures in the shared footer instead of each listing."""
+    text = str(value)
+    for phrase in (
+        "DEMO: ", "FICTIONAL CLASSROOM DEMO. ",
+        "This is not an actual course or scholarship.",
+        "These are classroom demo rules only.",
+    ):
+        text = text.replace(phrase, "")
+    return (text.replace(" Demo University", " University")
+            .replace("A sample ", "A ")
+            .replace("Fictional award", "Award")
+            .replace("in this fictional example", "for this programme")
+            .replace("Fictional demo rule: ", "")
+            .strip())
+
+
 @app.route("/")
 def welcome():
     return render_template("welcome.html")

@@ -33,9 +33,9 @@
                             </label>
                         </div>
 
-                        <h3 class="h5">{{ item.title }}</h3>
+                        <h3 class="h5">{{ item.title | listing_text }}</h3>
                         <p class="mb-1"><strong>Institution:</strong>
-                            {{ item.institution_name }}</p>
+                            {{ item.institution_name | listing_text }}</p>
                         <p class="mb-1"><strong>Country:</strong>
                             {{ item.country }}</p>
                         <p class="mb-1"><strong>Subject:</strong>
