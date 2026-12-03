@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<section class="student-pages">
+    <h1>Hi-Ed</h1>
+    <h2>Student Registration</h2>
+
+
+
+    <form method="POST" action="{{ url_for('register') }}">
+        <label>Full Name</label>
+        <input name="name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Nationality</label>
+        <input name="nationality" required>
+
+        <label>Highest Qualification</label>
+        <input name="qualification" required
+               placeholder="e.g. Bachelor's degree">
+
+        <label>Field of Study</label>
+        <input name="subject" required
+               placeholder="e.g. Computer Science">
+
+        <label>Grade</label>
+        <input type="number" name="grade" step="any"
+               min="0" required>
+
+        <label>Grade Scale</label>
+        <input type="number" name="grade_scale" step="any"
+               min="0.01" required
+               placeholder="e.g. 10 or 100">
+
+        <label>Graduation Year</label>
+        <input type="number" name="graduation_year"
+               min="1900" max="2100">
+
+        <h3>Your Preferences</h3>
+
+        <label>Preferred Countries</label>
+        <input name="countries"
+               placeholder="India, UK, Canada">
+
+        <label>Preferred Subjects</label>
+        <input name="subjects"
+               placeholder="Computer Science, AI">
+
+        <label>Preferred Degree Levels</label>
+        <input name="degrees"
+               placeholder="Masters, PhD">
+
+        <label>Preferred Funding</label>
+        <input name="funding"
+               placeholder="Fully Funded, Partial">
+
+        <button type="submit">Register</button>
+    </form>
+
+</section>
+{% endblock %}

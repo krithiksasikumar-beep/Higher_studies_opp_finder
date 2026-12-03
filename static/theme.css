@@ -1,0 +1,66 @@
+:root {
+    --page-background: #f4f7fc;
+    --header-background: #172c50;
+    --text-color: #142540;
+    --secondary-text: #53647c;
+    --border-color: #d6dfeb;
+    --action-blue: #3271d7;
+    --blue-tint: #e8f1ff;
+    --bs-body-color: var(--text-color);
+    --bs-body-bg: var(--page-background);
+    --bs-border-color: var(--border-color);
+    --bs-secondary-color: var(--secondary-text);
+    --bs-border-radius: 8px;
+}
+body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+.page-width { max-width: 1200px; margin: auto; padding-left: 32px; padding-right: 32px; }
+.site-header { background: var(--header-background); padding: 24px 0; }
+.site-header .navbar-brand { color: white; font-size: 21px; font-weight: 600; line-height: 1.3; white-space: normal; }
+.site-header .nav-link { color: white; padding: 12px 16px; border-radius: 8px; font-weight: 600; }
+.site-header .nav-link.active { background: var(--action-blue); }
+main.page-width { padding-top: 36px; padding-bottom: 32px; }
+h1 { font-size: 34px; font-weight: 600; margin-bottom: 8px; }
+h2 { font-weight: 600; }
+.page-intro { font-size: 17px; color: var(--secondary-text); margin-bottom: 24px; }
+.form-label { font-size: 15px; font-weight: 600; }
+.form-control, .form-select { background-color: white; border-color: var(--border-color); min-height: 50px; padding: 12px 16px; }
+.form-control:focus, .form-select:focus { border-color: var(--action-blue); box-shadow: 0 0 0 3px var(--blue-tint); }
+.btn { border-radius: 8px; padding: 12px 18px; font-weight: 600; }
+.btn-primary { --bs-btn-bg: var(--action-blue); --bs-btn-border-color: var(--action-blue); --bs-btn-hover-bg: #255db8; --bs-btn-hover-border-color: #255db8; --bs-btn-active-bg: #255db8; --bs-btn-active-border-color: #255db8; }
+.btn-outline-secondary { --bs-btn-color: var(--secondary-text); --bs-btn-border-color: var(--border-color); --bs-btn-hover-bg: var(--blue-tint); --bs-btn-hover-color: var(--text-color); --bs-btn-hover-border-color: var(--action-blue); }
+.demo-note { background: var(--blue-tint); color: var(--text-color); border: 1px solid var(--border-color); padding: 12px 16px; border-radius: 8px; font-size: 13px; margin-bottom: 24px; }
+.card { background: white; border-color: var(--border-color); border-radius: 8px; }
+.opportunity-card .card-body, .detail-card { padding: 24px; }
+.opportunity-card h2 { font-size: 24px; line-height: 1.35; }
+.opportunity-card p { margin-bottom: 0; }
+.card-metadata { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+.deadline { font-size: 15px; font-weight: 600; }
+.detail-card h2 { font-size: 21px; margin-top: 24px; }
+.detail-card p { line-height: 1.7; }
+.site-footer { color: var(--secondary-text); font-size: 13px; padding-top: 20px; padding-bottom: 20px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--action-blue); outline-offset: 4px; }
+@media (max-width: 600px) {
+    .page-width { padding-left: 20px; padding-right: 20px; }
+    .site-header { padding: 16px 0; }
+    .site-header .navbar-brand { font-size: 18px; }
+    h1 { font-size: 28px; }
+    .opportunity-card h2 { font-size: 21px; }
+}
+
+/* A quiet campus backdrop shared by search, profiles and tracking pages. */
+body {
+    min-height: 100vh;
+    background-image: linear-gradient(rgba(244, 247, 252, .90), rgba(244, 247, 252, .94)), url("images/campus.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+.site-header {
+    box-shadow: 0 4px 22px rgba(20, 37, 64, .10);
+}
+.card {
+    box-shadow: 0 5px 22px rgba(20, 37, 64, .045);
+}
+@media (max-width: 600px) {
+    body { background-attachment: scroll; }
+}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ opportunity.title | listing_text }}{% endblock %}
+{% block content %}
+    <a href="{{ url_for('search') }}" class="btn btn-outline-secondary mb-4">Back to search</a>
+    <article class="card detail-card">
+        <h1>{{ opportunity.title | listing_text }}</h1>
+        <p class="text-secondary">{{ opportunity.institution_name | listing_text }} · {{ opportunity.country }}</p>
+        <dl class="row mt-3 mb-0">
+            <dt class="col-sm-3">Subject</dt><dd class="col-sm-9">{{ opportunity.subject }}</dd>
+            <dt class="col-sm-3">Degree</dt><dd class="col-sm-9">{{ opportunity.degree }}</dd>
+            <dt class="col-sm-3">Funding</dt><dd class="col-sm-9">{{ opportunity.funding }}</dd>
+            <dt class="col-sm-3">Deadline</dt><dd class="col-sm-9">{{ opportunity.deadline or 'Not available' }}</dd>
+        </dl>
+        <h2>About this opportunity</h2>
+        <p class="text-break">{{ opportunity.description | listing_text }}</p>
+        <h2>Eligibility</h2>
+        <p class="text-break">{{ opportunity.eligibility | listing_text }}</p>
+        {% if opportunity.official_url.startswith(('https://', 'http://')) %}
+        <div><a href="{{ opportunity.official_url }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Sample listing link</a></div>
+        {% endif %}
+    </article>
+<form method="post" action="{{ url_for('member3.save_opportunity', opportunity_id=opportunity.id) }}"><button class="btn btn-primary" type="submit">Save to shortlist</button></form>
+{% endblock %}

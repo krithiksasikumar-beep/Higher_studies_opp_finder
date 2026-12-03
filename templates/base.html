@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Find Opportunities{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='theme.css') }}" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="page-width d-flex flex-wrap gap-3 align-items-center justify-content-between" aria-label="Main navigation">
+            <a class="navbar-brand" href="{{ url_for('welcome') }}">Hi-Ed</a>
+            <a class="nav-link{% if request.endpoint in ['search', 'details'] %} active{% endif %}" href="{{ url_for('search') }}"{% if request.endpoint in ['search', 'details'] %} aria-current="page"{% endif %}>Find opportunities</a>
+            <a class="nav-link{% if request.endpoint == 'register' %} active{% endif %}" href="{{ url_for('register') }}"{% if request.endpoint == 'register' %} aria-current="page"{% endif %}>Register student</a>
+            {% if session.get('student_id') %}
+            <a class="nav-link{% if request.endpoint in ['profile', 'eligibility', 'recommendations'] %} active{% endif %}" href="{{ url_for('profile', student_id=session.student_id) }}"{% if request.endpoint in ['profile', 'eligibility', 'recommendations'] %} aria-current="page"{% endif %}>My profile</a>
+            <a class="nav-link{% if request.endpoint in ['member3.shortlist', 'member3.compare'] %} active{% endif %}" href="{{ url_for('member3.shortlist') }}"{% if request.endpoint in ['member3.shortlist', 'member3.compare'] %} aria-current="page"{% endif %}>Shortlist</a>
+            <a class="nav-link{% if request.endpoint in ['member3.applications', 'member3.documents'] %} active{% endif %}" href="{{ url_for('member3.applications') }}"{% if request.endpoint in ['member3.applications', 'member3.documents'] %} aria-current="page"{% endif %}>Applications</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="page-width">
+        {% with messages = get_flashed_messages() %}{% for message in messages %}<p class="alert alert-info">{{ message }}</p>{% endfor %}{% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="page-width site-footer d-flex flex-wrap gap-2 justify-content-between">
+        <span>Project 6 · Higher Studies Finder</span>
+        <span>Sample data</span>
+    </footer>
+</body>
+</html>
