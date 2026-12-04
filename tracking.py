@@ -228,7 +228,13 @@ def shortlist():
 
             WHERE shortlisted_opportunities.student_id = ?
 
-            ORDER BY shortlisted_opportunities.saved_date DESC
+            ORDER BY 
+                CASE
+                    WHEN date(opportunities.deadline) >= date('now') THEN 0
+                    WHEN date(opportunities.deadline) < date('now') THEN 1
+                    ELSE 2
+                END,
+                date(opportunities.deadline) ASC
         """, (student_id,)).fetchall()
 
         opportunities = []
